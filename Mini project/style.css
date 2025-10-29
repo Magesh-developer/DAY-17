@@ -1,0 +1,126 @@
+
+:root {
+    --color-primary: #007BFF;
+    --color-secondary: #6C757D;
+    --color-background: #F8F9FA;
+    --color-sidebar-bg: #343A40;
+    --color-text: #212529;
+    --color-white: #FFFFFF;
+    --font-main: 'Poppins', sans-serif;
+}
+
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-main);
+    background-color: var(--color-background);
+    color: var(--color-text);
+    line-height: 1.6;
+}
+.dashboard-container {
+    display: grid;
+   
+    grid-template-rows: auto 1fr auto; 
+}
+
+.content-wrapper {
+    display: grid;
+  
+    grid-template-columns: 250px 1fr;
+    width: 100%;
+}
+
+
+.header {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    background-color: var(--color-white);
+    padding: 15px 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+
+.sidebar {
+    grid-column: 1; 
+    background-color: var(--color-sidebar-bg);
+    color: var(--color-white);
+    padding-top: 20px;
+}
+.sidebar ul { list-style: none; }
+.sidebar a {
+    display: block;
+    padding: 15px 20px;
+    text-decoration: none;
+    color: inherit;
+    transition: background-color 0.3s;
+}
+.sidebar a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+.sidebar i { margin-right: 10px; }
+
+/* active link */
+.sidebar a.active {
+    background-color: var(--color-primary);
+    color: var(--color-white);
+}
+
+
+.main-content {
+    grid-column: 2;
+    padding: 20px;
+    background-color: var(--color-background);
+}
+
+
+.footer {
+    grid-row: 3; 
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 10px;
+    background-color: var(--color-secondary);
+    color: var(--color-white);
+    font-size: 0.8em;
+}
+
+
+@media (max-width: 992px) {
+  
+    .content-wrapper {
+        
+        grid-template-columns: 1fr; 
+    }
+
+   
+    .sidebar {
+        
+        display: none; 
+    }
+
+    
+    .data-cards {
+        
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    }
+}
+
+@media (max-width: 576px) {
+    .content-wrapper {
+        grid-template-columns: 1fr; 
+    }
+
+    .header {
+        padding: 10px 15px;
+    }
+    .user-name {
+        display: none; 
+}
+}

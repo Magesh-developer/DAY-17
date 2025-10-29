@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Responsive Dashboard Project</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <script src="https://kit.fontawesome.com/YOUR_KIT_CODE.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        </div>
+        <div class="dashboard-container">
+    <header class="header">
+        <div class="logo">My Dashboard</div>
+        <div class="user-info">
+            <i class="fas fa-bell"></i>
+            <span class="user-name">Welcome, Student</span>
+        </div>
+    </header>
+
+    <div class="content-wrapper">
+        <aside class="sidebar">
+            <nav>
+                <ul>
+                    <li><a href="index.html"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="analytics.html"><i class="fas fa-chart-line"></i> Analytics</a></li>
+                    <li><a href="users.html"><i class="fas fa-users"></i> Users</a></li>
+                    <li><a href="settings.html"><i class="fas fa-cog"></i> Settings</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <h1>Dashboard Overview</h1>
+
+            <section class="data-cards">
+                <div class="card card-primary">
+                    <i class="fas fa-dollar-sign"></i>
+                    <h3>Revenue</h3>
+                    <p>$15,200</p>
+                </div>
+                <div class="card card-success">
+                    <i class="fas fa-chart-bar"></i>
+                    <h3>Projects</h3>
+                    <p>45 Active</p>
+                </div>
+                <div class="card card-warning">
+                    <i class="fas fa-ticket-alt"></i>
+                    <h3>Tickets</h3>
+                    <p>6 Open</p>
+                </div>
+            </section>
+            
+            <section class="recent-activity">
+                <h2>Recent Activity</h2>
+                <div class="placeholder">
+                    <p>Placeholder for a chart or data table.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <footer class="footer">
+        <p>&copy; 2025 Dashboard Project. Built with Flexbox.</p>
+    </footer>
+</div>
+</body>
+<script>
+    // highlight active sidebar link based on filename
+    (function(){
+        const path = window.location.pathname.split('/').pop() || 'index.html';
+        document.querySelectorAll('.sidebar nav a').forEach(a => {
+            const href = a.getAttribute('href');
+            if (href === path) a.classList.add('active');
+        });
+    })();
+</script>
+</html>
